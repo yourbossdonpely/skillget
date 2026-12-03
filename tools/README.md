@@ -13,6 +13,12 @@ All scripts are plain Python 3.10+ and use only `requests`.
 | `reconcile.py` | Repair an interrupted/concurrent crawl: recover orphaned temp installs, delete junk temp folders, rebuild the manifest from disk. |
 | `index.py` | Build `skills-index.md` and `skills-index.json` for discovery. |
 | `report.py` | Coverage/license/failure report. |
+| `fetch_authoring_skill.py` | Install Anthropic's `skill-creator` from upstream. |
+| `fetch_aiforui_skills.py` | Install emilkowalski/skills (21 skills + 2 workflow docs). |
+| `agenticskills_map.py` | Resumable slug → `owner/repo@skill` map via `skills find`. |
+| `fetch_agenticskills.py` | Install mapped AgenticSkills; failures → JSON, never fatal. |
+| `fetch_agenticskills_bundles.py` | Install bundle entries with a generated index SKILL.md. |
+| `reinstall_missing.py` | Reinstall manifest-`ok` entries whose folder vanished. |
 | `stage_existing.py` | Move skillget folders from the live root into staging. |
 | `inspect_page.py` | Debug: print `__NEXT_DATA__` structure of a page. |
 | `dump_detail.py` | Debug: dump the full detail JSON for one skill. |

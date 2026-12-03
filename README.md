@@ -28,9 +28,10 @@ Download the installer or portable zip from the
 with `cd skillget-desktop && npm install && npm run app:build`. See
 [`skillget-desktop/README.md`](skillget-desktop/README.md) for details.
 
-> **Status:** the local library holds **45,856 manifest entries, all `ok`**, including
-the full DevOps and `software-development` harvests and a 619-skill animation/video
-harvest. See [Run status](#run-status).
+> **Status:** the local library holds **56,023 manifest entries, all `ok`** (`verify`:
+`verified ok: 56023`, `bad: 0`), including the full DevOps, `software-development`
+and design harvests, a 619-skill animation/video harvest, 192 AgenticSkills and
+21 AI-for-UI skills. See [Run status](#run-status).
 
 ## Why this exists
 
@@ -213,6 +214,49 @@ python tools/spotcheck_media.py   # prints each hit's folder, size, file count a
 `report_media.py` also registers the authoring skill (below) in the manifest, and
 verifies every installed folder really contains a `SKILL.md`.
 
+## Harvests outside TypingMind
+
+Three sources outside the TypingMind catalog are installed the same way: quiet
+frontmatter, `.skillget.json` provenance, never overwrite a folder owned by
+someone else (`-tm` suffix on collision), and a manifest entry per skill.
+
+```powershell
+# 21 AI-for-UI skills + 2 workflow docs from emilkowalski/skills
+python tools/fetch_aiforui_skills.py
+# installed 21/21 skills -> C:\Users\<user>\.agents\skills
+
+# 192 AgenticSkills across 12 categories: map slugs to repos, then install.
+# The map is resumable; a few entries needed hand fixes recorded as
+# "manual-fix" (see data/agenticskills-map.json).
+python tools/agenticskills_map.py
+# mapped 188/192
+python tools/fetch_agenticskills.py
+# finished in 31.4m | {'ok': 163, ...} | failures: 0
+python tools/fetch_agenticskills_bundles.py
+# dotnet-aspnet, dotnet-template-engine, ui-skills: ok (index + sub-skills)
+```
+
+`fetch_agenticskills.py` clones each repo once (shallow, blob-less, sparse),
+locates each wanted `SKILL.md` by directory or frontmatter name, and records
+`via: agenticskills` on the manifest entry. Unresolvable entries land in
+`data/agenticskills-failures.json` for a targeted retry instead of failing
+the run.
+
+## Repairing a damaged library (`reinstall_missing.py`)
+
+If folders vanish from disk (see [Run status](#run-status)), this reinstalls
+exactly the manifest-`ok` entries whose `SKILL.md` is gone — no catalog
+needed, original folders kept, manifest backed up first:
+
+```powershell
+python tools/reinstall_missing.py --dry-run   # count only
+python tools/reinstall_missing.py
+# missing: 1227 of 55838 manifest entries
+# finished in 5.3m | {'ok': 1227}
+python tools/skillget.py verify
+# verified ok: 56023 / bad: 0
+```
+
 ## Installing the authoring skill (`skill-creator`)
 
 `skillget` harvests third-party skills; the **authoring** skill — Anthropic's
@@ -291,6 +335,11 @@ uses the same JSON the site renders, plus the public GitHub raw files.
 | `python tools/report.py` | Coverage, licenses, resource-failure summary. |
 | `python tools/report.py --category media` | Same report scoped to one category. |
 | `python tools/fetch_authoring_skill.py` | Install Anthropic's `skill-creator` from its own repo. |
+| `python tools/fetch_aiforui_skills.py` | Install Emil Kowalski's 21 AI-for-UI skills + 2 workflows. |
+| `python tools/agenticskills_map.py` | Map AgenticSkills slugs to `owner/repo@skill` via `skills find`. |
+| `python tools/fetch_agenticskills.py` | Install mapped AgenticSkills via shallow git clones. |
+| `python tools/fetch_agenticskills_bundles.py` | Install plugin/collection bundles (3) with index pages. |
+| `python tools/reinstall_missing.py` | Reinstall manifest-`ok` skills missing from disk. |
 | `python tools/report_media.py` | Per-query install/missing/hit counts for `data/catalog-media-*.json`; registers the authoring skill. |
 | `python tools/spotcheck_media.py` | Print folder, size, file count and description for each media-search hit. |
 
@@ -334,6 +383,11 @@ skillget/
     audit.py            # catalog/manifest/frontmatter audit
     report.py           # coverage report
     fetch_authoring_skill.py  # install Anthropic's skill-creator
+    fetch_aiforui_skills.py   # install emilkowalski/skills (21 + workflows)
+    agenticskills_map.py      # map AgenticSkills slugs to owner/repo@skill
+    fetch_agenticskills.py    # install mapped AgenticSkills via git
+    fetch_agenticskills_bundles.py  # install plugin/collection bundles
+    reinstall_missing.py      # reinstall manifest-ok skills missing on disk
     report_media.py     # per-query search-harvest report + authoring registration
     spotcheck_media.py  # print descriptions of every media-search hit
     stage_existing.py   # move an existing live install to staging
@@ -366,23 +420,31 @@ skillget/
 
 ## Run status
 
-- **Manifest: 45,856 entries, all `ok`, 0 broken.** That is the skillget-owned part of
-  the root; the quiet/`autoinvoke` flag described above covers quiet-mode skillget
-  installs only, not the 180 skills installed by other tooling. `verify` reports
-  `verified ok: 45856` / `bad: 0`. The one break found earlier
-  (`snailsploit-offensive-sqli`, missing `SKILL.md`) was restored from its GitHub
-  source, and a follow-up audit found the recorded folder, the folder on disk and
-  each `.skillget.json` in agreement for every entry.
-- Harvests behind that total: DevOps (9,271), `software-development` (34,491), the
-  619-skill animation/video search batch above, plus a security and a media/CapCut
-  search batch.
+- **Manifest: 56,023 entries, all `ok`, 0 broken.** That is the skillget-owned part of
+  the root (56,159 folders on disk; the rest are hub/local skills and one diagnostic
+  canary). `verify` reports `verified ok: 56023` / `bad: 0`. The quiet/`autoinvoke`
+  flag described above covers quiet-mode skillget installs only, not skills installed
+  by other tooling.
+- Harvests behind that total: DevOps (9,271), `software-development` (34,491),
+  design (11,807 cataloged, 9,961 new installed), the 619-skill animation/video
+  search batch above, plus a security and a media/CapCut search batch — and, from
+  outside TypingMind, 192 AgenticSkills (`tools/fetch_agenticskills.py`, 12
+  categories, `via: agenticskills`) and 21 AI-for-UI skills
+  (`tools/fetch_aiforui_skills.py`).
+- On 2026-12-02 `verify` found 1,230 manifest-`ok` folders missing from disk
+  (scattered across authors and dates; deleted outside skillget, exact cause
+  undetermined — recycle bin, hub tooling, reconcile, staging, disk errors and
+  concurrent crawls were all ruled out). All 1,230 were reinstalled on 2026-12-03
+  with `tools/reinstall_missing.py` (manifest backed up to
+  `data/manifest.pre-repair.json` first); reinstalled tripwires survived, pointing to
+  a past event rather than an active deleter.
 - Authoring skill: `~/.agents/skills/anthropic-skill-creator` (18 files, 33 KB
   `SKILL.md`), slug `anthropic-skill-creator`, present in the index.
-- Discovery index: `~/.agents/skills-index.md` (16.5 MB) and
-  `~/.agents/skills-index.json` (32.1 MB), **46,036 entries** — 45,856 `origin:
-  skillget` plus 180 `origin: local` skills managed by other tooling under the same
-  root (122 top-level, 58 inside category folders).
-- Catalog: **9,271 / 9,271** unique DevOps skills (182 pages, `sort=stars`).
+- Discovery index: `~/.agents/skills-index.md` (20.2 MB) and
+  `~/.agents/skills-index.json` (39.2 MB), **56,219 entries** (`indexed: 56219`).
+- Catalog: `data/catalog.json` currently holds **11,807 / 11,807** design skills
+  (author-partitioned past the 200-page cap); the DevOps snapshot is preserved at
+  `data/catalog-devops.json`.
 - Install manifest: see `python tools/skillget.py status`.
 - Every verified skill folder contains `SKILL.md`; resource failures are recorded per
   skill.

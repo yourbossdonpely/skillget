@@ -1,5 +1,26 @@
 # Changelog
 
+## 0.5.0 — 2026-12-03
+
+- **AgenticSkills harvest.** `tools/agenticskills_map.py` maps directory slugs
+  to `owner/repo@skill` via `npx skills find` (resumable JSON map);
+  `tools/fetch_agenticskills.py` installs them with one shallow blob-less git
+  clone per repo, never-overwrite folders, quiet frontmatter, provenance and
+  manifest entries (`via: agenticskills`); failures land in
+  `data/agenticskills-failures.json` for targeted retry instead of failing
+  the run. Harvested 192/192 skills across 12 categories with 0 failures.
+- **Bundle installs.** `tools/fetch_agenticskills_bundles.py` installs
+  plugin/collection entries (`dotnet-aspnet`, `dotnet-template-engine`,
+  `ui-skills`) as one folder with a generated index `SKILL.md` plus nested
+  sub-skills.
+- **AI-for-UI harvest.** `tools/fetch_aiforui_skills.py` installs Emil
+  Kowalski's 21 skills + 2 workflow docs from `emilkowalski/skills`.
+- **Library repair.** `tools/reinstall_missing.py` reinstalls manifest-`ok`
+  entries whose folders vanished from disk (no catalog needed, manifest
+  backed up first). Used to restore 1,230 folders deleted outside skillget.
+- README run status, command table and tool maps updated for the new tools;
+  manifest verified at 56,023 entries, all `ok`.
+
 ## 0.3.0 — 2026-11-23
 
 - **Search harvests.** `--q` / `--query` crawls only the hits for a site search instead
