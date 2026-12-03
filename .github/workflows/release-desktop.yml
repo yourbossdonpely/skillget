@@ -25,10 +25,10 @@ jobs:
             bundles: nsis,updater
             glob: "skillget-desktop/src-tauri/target/release/bundle/nsis/*setup.exe skillget-desktop/src-tauri/target/release/bundle/nsis/*.sig skillget-desktop/src-tauri/target/portable/*.zip"
           - os: macos-latest
-            bundles: dmg,updater
+            bundles: app,dmg,updater
             glob: "skillget-desktop/src-tauri/target/release/bundle/dmg/*.dmg skillget-desktop/src-tauri/target/release/bundle/macos/*.tar.gz* skillget-desktop/src-tauri/target/portable/*.tar.gz"
           - os: macos-15-intel
-            bundles: dmg,updater
+            bundles: app,dmg,updater
             glob: "skillget-desktop/src-tauri/target/release/bundle/dmg/*.dmg skillget-desktop/src-tauri/target/release/bundle/macos/*.tar.gz* skillget-desktop/src-tauri/target/portable/*.tar.gz"
           - os: ubuntu-22.04
             bundles: appimage,updater
