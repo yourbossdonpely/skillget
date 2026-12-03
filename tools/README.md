@@ -19,6 +19,7 @@ All scripts are plain Python 3.10+ and use only `requests`.
 | `fetch_agenticskills.py` | Install mapped AgenticSkills; failures → JSON, never fatal. |
 | `fetch_agenticskills_bundles.py` | Install bundle entries with a generated index SKILL.md. |
 | `reinstall_missing.py` | Reinstall manifest-`ok` entries whose folder vanished. |
+| `dedupe_names.py` | Unique frontmatter `name` per skill root; skips nested sub-skills. |
 | `stage_existing.py` | Move skillget folders from the live root into staging. |
 | `inspect_page.py` | Debug: print `__NEXT_DATA__` structure of a page. |
 | `dump_detail.py` | Debug: dump the full detail JSON for one skill. |

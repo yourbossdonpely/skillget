@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- **Name dedupe.** `tools/dedupe_names.py` rewrites duplicate/missing
+  frontmatter `name` fields to folder-derived unique values (line-based edit,
+  nested bundle sub-skills untouched). Fixed 11,746 files; 56,199 roots now
+  carry 56,199 distinct names.
+
 ## 0.5.0 — 2026-12-03
 
 - **AgenticSkills harvest.** `tools/agenticskills_map.py` maps directory slugs

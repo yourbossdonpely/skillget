@@ -344,6 +344,7 @@ uses the same JSON the site renders, plus the public GitHub raw files.
 | `python tools/fetch_agenticskills.py` | Install mapped AgenticSkills via shallow git clones. |
 | `python tools/fetch_agenticskills_bundles.py` | Install plugin/collection bundles (3) with index pages. |
 | `python tools/reinstall_missing.py` | Reinstall manifest-`ok` skills missing from disk. |
+| `python tools/dedupe_names.py` | Rewrite duplicate frontmatter names to unique values. |
 | `python tools/report_media.py` | Per-query install/missing/hit counts for `data/catalog-media-*.json`; registers the authoring skill. |
 | `python tools/spotcheck_media.py` | Print folder, size, file count and description for each media-search hit. |
 
