@@ -14,7 +14,8 @@ const OUT = path.join(ROOT, "src-tauri", "target", "portable");
 const STAGE = path.join(OUT, "skillget");
 const version = JSON.parse(await fs.readFile(path.join(ROOT, "package.json"), "utf8")).version;
 const isWin = process.platform === "win32";
-const osTag = isWin ? "windows" : process.platform === "darwin" ? "macos" : "linux";
+const isMac = process.platform === "darwin";
+const osTag = isWin ? "windows" : isMac ? `macos-${process.arch}` : "linux";
 const bin = isWin ? "skillget.exe" : "skillget";
 const archive = isWin
   ? path.join(OUT, `skillget-${version}-windows-portable.zip`)
