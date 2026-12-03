@@ -1,0 +1,17 @@
+{
+  "slug": "openclaw-openclaw-secret-scanning-maintainer",
+  "name": "Openclaw Secret Scanning Maintainer",
+  "source": "https://github.com/openclaw/openclaw/tree/main/.agents/skills/openclaw-secret-scanning-maintainer",
+  "github": "https://github.com/openclaw/openclaw",
+  "license": "",
+  "categories": [
+    "security",
+    "ai-ml"
+  ],
+  "installed_at": "2026-11-22T21:22:52+00:00",
+  "tool": "skillget",
+  "tool_version": "1.0.0",
+  "skill_md": "raw",
+  "quiet": true,
+  "resources_failed": []
+}

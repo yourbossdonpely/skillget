@@ -1,0 +1,18 @@
+{
+  "slug": "nousresearch-antigravity-cli",
+  "name": "Antigravity Cli",
+  "source": "https://github.com/NousResearch/hermes-agent/tree/main/optional-skills/autonomous-ai-agents/antigravity-cli",
+  "github": "https://github.com/NousResearch/hermes-agent",
+  "license": "MIT",
+  "categories": [
+    "software-development",
+    "security",
+    "ai-ml"
+  ],
+  "installed_at": "2026-12-03T11:16:09+00:00",
+  "tool": "skillget",
+  "tool_version": "1.0.0",
+  "skill_md": "raw",
+  "quiet": true,
+  "resources_failed": []
+}

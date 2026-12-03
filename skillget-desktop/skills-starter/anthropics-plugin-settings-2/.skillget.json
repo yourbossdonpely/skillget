@@ -1,0 +1,45 @@
+{
+  "slug": "anthropics-plugin-settings-2",
+  "name": "Plugin Settings",
+  "source": "https://github.com/anthropics/claude-code/tree/main/plugins/plugin-dev/skills/plugin-settings",
+  "github": "https://github.com/anthropics/claude-code",
+  "license": "",
+  "categories": [
+    "security"
+  ],
+  "installed_at": "2026-11-22T21:22:57+00:00",
+  "tool": "skillget",
+  "tool_version": "1.0.0",
+  "skill_md": "generated",
+  "quiet": true,
+  "resources_failed": [
+    {
+      "path": "examples/example-settings.md",
+      "error": "HTTP 404"
+    },
+    {
+      "path": "examples/read-settings-hook.sh",
+      "error": "HTTP 404"
+    },
+    {
+      "path": "examples/create-settings-command.md",
+      "error": "HTTP 404"
+    },
+    {
+      "path": "references/parsing-techniques.md",
+      "error": "HTTP 404"
+    },
+    {
+      "path": "references/real-world-examples.md",
+      "error": "HTTP 404"
+    },
+    {
+      "path": "scripts/parse-frontmatter.sh",
+      "error": "HTTP 404"
+    },
+    {
+      "path": "scripts/validate-settings.sh",
+      "error": "HTTP 404"
+    }
+  ]
+}

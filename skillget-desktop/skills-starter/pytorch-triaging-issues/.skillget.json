@@ -1,0 +1,41 @@
+{
+  "slug": "pytorch-triaging-issues",
+  "name": "Triaging Issues",
+  "source": "https://github.com/pytorch/pytorch/tree/main/.claude/skills/triaging-issues",
+  "github": "https://github.com/pytorch/pytorch",
+  "license": "",
+  "categories": [
+    "devops"
+  ],
+  "installed_at": "2026-11-22T04:19:31+00:00",
+  "tool": "skillget",
+  "tool_version": "1.0.0",
+  "skill_md": "generated",
+  "resources_failed": [
+    {
+      "path": "scripts/add_bot_triaged.py",
+      "error": "HTTP 404"
+    },
+    {
+      "path": "labels.json",
+      "error": "HTTP 404"
+    },
+    {
+      "path": "pt2-triage-rubric.md",
+      "error": "HTTP 404"
+    },
+    {
+      "path": "scripts/validate_labels.py",
+      "error": "HTTP 404"
+    },
+    {
+      "path": "scripts/validate_issue_target.py",
+      "error": "HTTP 404"
+    },
+    {
+      "path": "templates.json",
+      "error": "HTTP 404"
+    }
+  ],
+  "quiet": true
+}

@@ -1,0 +1,16 @@
+{
+  "slug": "garrytan-canary",
+  "name": "Canary",
+  "source": "https://github.com/garrytan/gstack/tree/main/canary",
+  "github": "https://github.com/garrytan/gstack",
+  "license": "MIT",
+  "categories": [
+    "devops"
+  ],
+  "installed_at": "2026-11-22T04:19:26+00:00",
+  "tool": "skillget",
+  "tool_version": "1.0.0",
+  "skill_md": "raw",
+  "resources_failed": [],
+  "quiet": true
+}

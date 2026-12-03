@@ -1,0 +1,15 @@
+{
+  "slug": "garrytan-land-and-deploy",
+  "name": "Land And Deploy",
+  "source": "https://github.com/garrytan/gstack/tree/main/land-and-deploy",
+  "github": "https://github.com/garrytan/gstack",
+  "license": "MIT",
+  "categories": [
+    "devops"
+  ],
+  "installed_at": "2026-11-22T04:19:28+00:00",
+  "tool": "skillget",
+  "tool_version": "1.0.0",
+  "skill_md": "raw",
+  "resources_failed": []
+}

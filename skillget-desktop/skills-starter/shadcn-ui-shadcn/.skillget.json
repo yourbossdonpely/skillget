@@ -1,0 +1,16 @@
+{
+  "slug": "shadcn-ui-shadcn",
+  "name": "Shadcn",
+  "source": "https://github.com/shadcn-ui/ui/tree/main/skills/shadcn",
+  "github": "https://github.com/shadcn-ui/ui",
+  "license": "MIT",
+  "categories": [
+    "design"
+  ],
+  "installed_at": "2026-12-02T13:42:36+00:00",
+  "tool": "skillget",
+  "tool_version": "1.0.0",
+  "skill_md": "raw",
+  "quiet": true,
+  "resources_failed": []
+}

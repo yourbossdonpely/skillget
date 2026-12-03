@@ -186,7 +186,7 @@ fn main() {
 
             let url: Url = format!("http://127.0.0.1:{port}").parse()?;
             WebviewWindowBuilder::new(app, "main", WebviewUrl::External(url))
-                .title("skillget")
+                .title("SkillGet by Don PELY")
                 .inner_size(width, height)
                 .min_inner_size(900.0, 620.0)
                 .build()?;

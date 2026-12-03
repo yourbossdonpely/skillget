@@ -1,0 +1,16 @@
+{
+  "slug": "ruvnet-v3-swarm-coordination",
+  "name": "V3 Swarm Coordination",
+  "source": "https://github.com/ruvnet/RuView/tree/main/.claude/skills/v3-swarm-coordination",
+  "github": "https://github.com/ruvnet/RuView",
+  "license": "MIT",
+  "categories": [
+    "security"
+  ],
+  "installed_at": "2026-11-22T21:22:53+00:00",
+  "tool": "skillget",
+  "tool_version": "1.0.0",
+  "skill_md": "raw",
+  "quiet": true,
+  "resources_failed": []
+}

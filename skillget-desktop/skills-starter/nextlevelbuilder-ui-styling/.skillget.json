@@ -1,0 +1,18 @@
+{
+  "slug": "nextlevelbuilder-ui-styling",
+  "name": "Ui Styling",
+  "source": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/tree/main/.claude/skills/ui-styling",
+  "github": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+  "license": "MIT",
+  "categories": [
+    "design",
+    "software-development",
+    "data-analysis"
+  ],
+  "installed_at": "2026-11-22T18:55:40+00:00",
+  "tool": "skillget",
+  "tool_version": "1.0.0",
+  "skill_md": "raw",
+  "quiet": true,
+  "resources_failed": []
+}

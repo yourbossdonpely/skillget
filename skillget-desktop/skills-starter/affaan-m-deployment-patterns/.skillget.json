@@ -1,0 +1,18 @@
+{
+  "slug": "affaan-m-deployment-patterns",
+  "name": "Deployment Patterns",
+  "source": "https://github.com/affaan-m/ECC/tree/main/docs/es/skills/deployment-patterns",
+  "github": "https://github.com/affaan-m/ECC",
+  "license": "MIT",
+  "categories": [
+    "devops",
+    "software-development",
+    "ai-ml"
+  ],
+  "installed_at": "2026-11-24T12:55:24Z",
+  "tool": "skillget",
+  "tool_version": "1.0.0",
+  "skill_md": "raw",
+  "quiet": false,
+  "resources_failed": []
+}

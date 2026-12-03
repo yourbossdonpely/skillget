@@ -1,0 +1,22 @@
+{
+  "slug": "pytorch-ci-metrics",
+  "name": "Ci Metrics",
+  "source": "https://github.com/pytorch/pytorch/tree/main/.claude/skills/ci-metrics",
+  "github": "https://github.com/pytorch/pytorch",
+  "license": "",
+  "categories": [
+    "data-analysis",
+    "devops"
+  ],
+  "installed_at": "2026-11-22T04:19:30+00:00",
+  "tool": "skillget",
+  "tool_version": "1.0.0",
+  "skill_md": "generated",
+  "resources_failed": [
+    {
+      "path": "gcx-wrapper.sh",
+      "error": "HTTP 404"
+    }
+  ],
+  "quiet": true
+}

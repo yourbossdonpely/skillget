@@ -1,0 +1,17 @@
+{
+  "slug": "morluto-rea-tool-design",
+  "name": "Rea Tool Design",
+  "source": "https://github.com/morluto/rea/tree/main/.agents/skills/rea-tool-design",
+  "github": "https://github.com/morluto/rea",
+  "license": "MIT",
+  "categories": [
+    "design",
+    "ai-ml"
+  ],
+  "installed_at": "2026-12-02T13:35:30+00:00",
+  "tool": "skillget",
+  "tool_version": "1.0.0",
+  "skill_md": "raw",
+  "quiet": true,
+  "resources_failed": []
+}

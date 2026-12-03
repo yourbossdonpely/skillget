@@ -1,6 +1,8 @@
-# skillget desktop
+# SkillGet by Don PELY (desktop)
 
-A Windows desktop app for the [TypingMind skills directory](https://www.typingmind.com/skills):
+<img src="../docs/icon.png" width="96" alt="SkillGet icon">
+
+A Windows, macOS and Linux desktop app for the [TypingMind skills directory](https://www.typingmind.com/skills):
 browse the categories, search the catalog, read a skill's `SKILL.md`, and install it
 into `~/.agents/skills` in one click.
 

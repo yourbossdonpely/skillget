@@ -20,6 +20,8 @@
   backed up first). Used to restore 1,230 folders deleted outside skillget.
 - README run status, command table and tool maps updated for the new tools;
   manifest verified at 56,023 entries, all `ok`.
+- Rebranded to **SkillGet by Don PELY** with a golden app icon (app, installers,
+  README); desktop builds on Windows, macOS and Linux via CI.
 
 ## 0.3.0 — 2026-11-23
 

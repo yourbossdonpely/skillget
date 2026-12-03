@@ -1,0 +1,17 @@
+{
+  "slug": "nextlevelbuilder-slides",
+  "name": "Slides",
+  "source": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/tree/main/.claude/skills/slides",
+  "github": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+  "license": "MIT",
+  "categories": [
+    "writing",
+    "design"
+  ],
+  "installed_at": "2026-12-02T13:32:56+00:00",
+  "tool": "skillget",
+  "tool_version": "1.0.0",
+  "skill_md": "raw",
+  "quiet": true,
+  "resources_failed": []
+}

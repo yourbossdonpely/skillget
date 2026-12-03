@@ -1,0 +1,16 @@
+{
+  "slug": "anthropics-internal-comms",
+  "name": "Internal Comms",
+  "source": "https://github.com/anthropics/skills/tree/main/skills/internal-comms",
+  "github": "https://github.com/anthropics/skills",
+  "license": "",
+  "categories": [
+    "devops"
+  ],
+  "installed_at": "2026-11-22T04:19:25+00:00",
+  "tool": "skillget",
+  "tool_version": "1.0.0",
+  "skill_md": "raw",
+  "resources_failed": [],
+  "quiet": true
+}

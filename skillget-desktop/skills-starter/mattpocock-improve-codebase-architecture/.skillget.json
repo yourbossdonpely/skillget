@@ -1,0 +1,17 @@
+{
+  "slug": "mattpocock-improve-codebase-architecture",
+  "name": "Improve Codebase Architecture",
+  "source": "https://github.com/mattpocock/skills/tree/main/skills/engineering/improve-codebase-architecture",
+  "github": "https://github.com/mattpocock/skills",
+  "license": "MIT",
+  "categories": [
+    "software-development",
+    "design"
+  ],
+  "installed_at": "2026-12-03T11:17:57+00:00",
+  "tool": "skillget",
+  "tool_version": "1.0.0",
+  "skill_md": "raw",
+  "quiet": false,
+  "resources_failed": []
+}

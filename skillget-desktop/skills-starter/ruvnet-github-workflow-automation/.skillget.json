@@ -1,0 +1,18 @@
+{
+  "slug": "ruvnet-github-workflow-automation",
+  "name": "Github Workflow Automation",
+  "source": "https://github.com/ruvnet/RuView/tree/main/.claude/skills/github-workflow-automation",
+  "github": "https://github.com/ruvnet/RuView",
+  "license": "MIT",
+  "categories": [
+    "software-development",
+    "devops",
+    "security"
+  ],
+  "installed_at": "2026-11-22T04:19:29+00:00",
+  "tool": "skillget",
+  "tool_version": "1.0.0",
+  "skill_md": "raw",
+  "resources_failed": [],
+  "quiet": true
+}

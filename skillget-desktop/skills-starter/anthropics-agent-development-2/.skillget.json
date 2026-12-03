@@ -1,0 +1,41 @@
+{
+  "slug": "anthropics-agent-development-2",
+  "name": "Agent Development",
+  "source": "https://github.com/anthropics/claude-code/tree/main/plugins/plugin-dev/skills/agent-development",
+  "github": "https://github.com/anthropics/claude-code",
+  "license": "",
+  "categories": [
+    "design"
+  ],
+  "installed_at": "2026-12-02T12:50:14+00:00",
+  "tool": "skillget",
+  "tool_version": "1.0.0",
+  "skill_md": "generated",
+  "quiet": true,
+  "resources_failed": [
+    {
+      "path": "references/agent-creation-system-prompt.md",
+      "error": "HTTP 404"
+    },
+    {
+      "path": "examples/agent-creation-prompt.md",
+      "error": "HTTP 404"
+    },
+    {
+      "path": "examples/complete-agent-examples.md",
+      "error": "HTTP 404"
+    },
+    {
+      "path": "references/system-prompt-design.md",
+      "error": "HTTP 404"
+    },
+    {
+      "path": "references/triggering-examples.md",
+      "error": "HTTP 404"
+    },
+    {
+      "path": "scripts/validate-agent.sh",
+      "error": "HTTP 404"
+    }
+  ]
+}

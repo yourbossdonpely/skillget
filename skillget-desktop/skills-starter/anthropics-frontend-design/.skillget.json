@@ -1,0 +1,16 @@
+{
+  "slug": "anthropics-frontend-design",
+  "name": "Frontend Design",
+  "source": "https://github.com/anthropics/skills/tree/main/skills/frontend-design",
+  "github": "https://github.com/anthropics/skills",
+  "license": "",
+  "categories": [
+    "design"
+  ],
+  "installed_at": "2026-12-02T12:50:11+00:00",
+  "tool": "skillget",
+  "tool_version": "1.0.0",
+  "skill_md": "raw",
+  "quiet": true,
+  "resources_failed": []
+}

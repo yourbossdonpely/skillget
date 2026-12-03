@@ -1,0 +1,18 @@
+{
+  "slug": "affaan-m-test-collaboration",
+  "name": "Test Collaboration",
+  "source": "https://github.com/affaan-m/ECC/tree/main/.agents/skills/test-collaboration",
+  "github": "https://github.com/affaan-m/ECC",
+  "license": "MIT",
+  "categories": [
+    "testing-qa",
+    "security",
+    "ai-ml"
+  ],
+  "installed_at": "2026-11-22T21:22:52+00:00",
+  "tool": "skillget",
+  "tool_version": "1.0.0",
+  "skill_md": "raw",
+  "quiet": true,
+  "resources_failed": []
+}

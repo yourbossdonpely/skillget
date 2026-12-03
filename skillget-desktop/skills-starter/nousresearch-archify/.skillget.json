@@ -1,0 +1,17 @@
+{
+  "slug": "nousresearch-archify",
+  "name": "Archify",
+  "source": "https://github.com/NousResearch/hermes-agent/tree/main/optional-skills/creative/archify",
+  "github": "https://github.com/NousResearch/hermes-agent",
+  "license": "MIT",
+  "categories": [
+    "design",
+    "ai-ml"
+  ],
+  "installed_at": "2026-12-02T12:55:43+00:00",
+  "tool": "skillget",
+  "tool_version": "1.0.0",
+  "skill_md": "raw",
+  "quiet": true,
+  "resources_failed": []
+}

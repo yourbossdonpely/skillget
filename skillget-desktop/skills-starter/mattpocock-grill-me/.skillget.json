@@ -1,0 +1,16 @@
+{
+  "slug": "mattpocock-grill-me",
+  "name": "Grill Me",
+  "source": "https://github.com/mattpocock/skills/tree/main/skills/productivity/grill-me",
+  "github": "https://github.com/mattpocock/skills",
+  "license": "MIT",
+  "categories": [
+    "design"
+  ],
+  "installed_at": "2026-12-03T11:19:58+00:00",
+  "tool": "skillget",
+  "tool_version": "1.0.0",
+  "skill_md": "raw",
+  "quiet": false,
+  "resources_failed": []
+}

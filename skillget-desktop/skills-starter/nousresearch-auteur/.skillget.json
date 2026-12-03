@@ -1,0 +1,55 @@
+{
+  "slug": "nousresearch-auteur",
+  "name": "Auteur",
+  "source": "https://github.com/NousResearch/hermes-agent/tree/main/optional-skills/creative/auteur",
+  "github": "https://github.com/NousResearch/hermes-agent",
+  "license": "MIT",
+  "categories": [
+    "writing",
+    "design",
+    "testing-qa"
+  ],
+  "installed_at": "2026-12-02T12:56:47+00:00",
+  "tool": "skillget",
+  "tool_version": "1.0.0",
+  "skill_md": "raw",
+  "quiet": true,
+  "resources_failed": [
+    {
+      "path": "references/system.md",
+      "error": "HTTP 429"
+    },
+    {
+      "path": "references/verify.md",
+      "error": "HTTP 429"
+    },
+    {
+      "path": "references/scroll-flight.md",
+      "error": "HTTP 429"
+    },
+    {
+      "path": "scripts/moodboard.mjs",
+      "error": "HTTP 429"
+    },
+    {
+      "path": "scripts/chromadiff.mjs",
+      "error": "HTTP 429"
+    },
+    {
+      "path": "scripts/motionqa.mjs",
+      "error": "HTTP 429"
+    },
+    {
+      "path": "templates/CINEMA-QA.md",
+      "error": "HTTP 429"
+    },
+    {
+      "path": "templates/DESIGN.md",
+      "error": "HTTP 429"
+    },
+    {
+      "path": "templates/scroll-flight-engine.js",
+      "error": "HTTP 429"
+    }
+  ]
+}

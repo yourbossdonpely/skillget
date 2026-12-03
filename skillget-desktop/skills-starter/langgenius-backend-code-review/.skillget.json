@@ -1,0 +1,34 @@
+{
+  "slug": "langgenius-backend-code-review",
+  "name": "Backend Code Review",
+  "source": "https://github.com/langgenius/dify/tree/main/.agents/skills/backend-code-review",
+  "github": "https://github.com/langgenius/dify",
+  "license": "",
+  "categories": [
+    "security",
+    "ai-ml"
+  ],
+  "installed_at": "2026-11-22T21:22:55+00:00",
+  "tool": "skillget",
+  "tool_version": "1.0.0",
+  "skill_md": "raw",
+  "quiet": true,
+  "resources_failed": [
+    {
+      "path": "references/repositories-rule.md",
+      "error": "HTTP 404"
+    },
+    {
+      "path": "references/db-schema-rule.md",
+      "error": "HTTP 404"
+    },
+    {
+      "path": "references/architecture-rule.md",
+      "error": "HTTP 404"
+    },
+    {
+      "path": "references/sqlalchemy-rule.md",
+      "error": "HTTP 404"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "slug": "nextlevelbuilder-ui-ux-pro-max",
+  "name": "Ui Ux Pro Max",
+  "source": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/tree/main/.claude/skills/ui-ux-pro-max",
+  "github": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+  "license": "MIT",
+  "categories": [
+    "design"
+  ],
+  "installed_at": "2026-12-02T13:33:11+00:00",
+  "tool": "skillget",
+  "tool_version": "1.0.0",
+  "skill_md": "raw",
+  "quiet": true,
+  "resources_failed": []
+}

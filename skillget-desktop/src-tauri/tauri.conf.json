@@ -1,6 +1,6 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "skillget",
+  "productName": "SkillGet by Don PELY",
   "version": "0.5.0",
   "identifier": "com.yourbossdonpely.skillget",
   "build": {
@@ -29,7 +29,8 @@
       "resources/node.exe",
       "resources/node",
       "resources/server",
-      "resources/frontend"
+      "resources/frontend",
+      "resources/skills-starter"
     ],
     "windows": {
       "nsis": {

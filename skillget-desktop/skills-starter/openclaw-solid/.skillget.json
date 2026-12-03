@@ -1,0 +1,27 @@
+{
+  "slug": "openclaw-solid",
+  "name": "Solid",
+  "source": "https://github.com/openclaw/openclaw/tree/main/.agents/skills/solid",
+  "github": "https://github.com/openclaw/openclaw",
+  "license": "MIT",
+  "categories": [
+    "software-development",
+    "design",
+    "ai-ml"
+  ],
+  "installed_at": "2026-11-22T17:06:51+00:00",
+  "tool": "skillget",
+  "tool_version": "1.0.0",
+  "skill_md": "raw",
+  "quiet": true,
+  "resources_failed": [
+    {
+      "path": "references/lit-interop.md",
+      "error": "HTTP 404"
+    },
+    {
+      "path": "references/migration.md",
+      "error": "HTTP 404"
+    }
+  ]
+}

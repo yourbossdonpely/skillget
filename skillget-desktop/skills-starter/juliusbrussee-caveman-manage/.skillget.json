@@ -1,0 +1,17 @@
+{
+  "slug": "juliusbrussee-caveman-manage",
+  "name": "Caveman Manage",
+  "source": "https://github.com/JuliusBrussee/caveman/tree/main/skills/caveman-manage",
+  "github": "https://github.com/JuliusBrussee/caveman",
+  "license": "",
+  "categories": [
+    "devops",
+    "ai-ml"
+  ],
+  "installed_at": "2026-11-22T04:19:27+00:00",
+  "tool": "skillget",
+  "tool_version": "1.0.0",
+  "skill_md": "raw",
+  "resources_failed": [],
+  "quiet": true
+}

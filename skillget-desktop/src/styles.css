@@ -502,6 +502,42 @@ code {
   color: var(--danger);
 }
 
+.installed > .banner {
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.bulk-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.bulk-progress {
+  margin-top: 10px;
+}
+
+.progress-track {
+  height: 8px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--accent);
+  transition: width 0.4s ease;
+}
+
+.error-text {
+  color: var(--danger);
+  margin-top: 8px;
+}
+
 /* ---------- drawer ---------- */
 
 .drawer-wrap {

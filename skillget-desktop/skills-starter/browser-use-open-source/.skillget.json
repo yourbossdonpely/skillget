@@ -1,0 +1,55 @@
+{
+  "slug": "browser-use-open-source",
+  "name": "Open Source",
+  "source": "https://github.com/browser-use/browser-use/tree/main/skills/open-source",
+  "github": "https://github.com/browser-use/browser-use",
+  "license": "MIT",
+  "categories": [
+    "devops",
+    "software-development",
+    "ai-ml"
+  ],
+  "installed_at": "2026-11-22T04:19:30+00:00",
+  "tool": "skillget",
+  "tool_version": "1.0.0",
+  "skill_md": "raw",
+  "resources_failed": [
+    {
+      "path": "references/actor.md",
+      "error": "HTTP 404"
+    },
+    {
+      "path": "references/agent.md",
+      "error": "HTTP 404"
+    },
+    {
+      "path": "references/browser.md",
+      "error": "HTTP 404"
+    },
+    {
+      "path": "references/examples.md",
+      "error": "HTTP 404"
+    },
+    {
+      "path": "references/models.md",
+      "error": "HTTP 404"
+    },
+    {
+      "path": "references/integrations.md",
+      "error": "HTTP 404"
+    },
+    {
+      "path": "references/monitoring.md",
+      "error": "HTTP 404"
+    },
+    {
+      "path": "references/tools.md",
+      "error": "HTTP 404"
+    },
+    {
+      "path": "references/quickstart.md",
+      "error": "HTTP 404"
+    }
+  ],
+  "quiet": true
+}

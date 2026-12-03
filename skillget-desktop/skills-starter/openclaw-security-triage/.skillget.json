@@ -1,0 +1,18 @@
+{
+  "slug": "openclaw-security-triage",
+  "name": "Security Triage",
+  "source": "https://github.com/openclaw/openclaw/tree/main/.agents/skills/security-triage",
+  "github": "https://github.com/openclaw/openclaw",
+  "license": "",
+  "categories": [
+    "software-development",
+    "security",
+    "ai-ml"
+  ],
+  "installed_at": "2026-11-22T17:06:53+00:00",
+  "tool": "skillget",
+  "tool_version": "1.0.0",
+  "skill_md": "raw",
+  "quiet": true,
+  "resources_failed": []
+}

@@ -1,0 +1,16 @@
+{
+  "slug": "openai-imagegen",
+  "name": "Imagegen",
+  "source": "https://github.com/openai/codex/tree/main/codex-rs/skills/src/assets/samples/imagegen",
+  "github": "https://github.com/openai/codex",
+  "license": "Apache-2.0",
+  "categories": [
+    "design"
+  ],
+  "installed_at": "2026-12-03T11:19:54+00:00",
+  "tool": "skillget",
+  "tool_version": "1.0.0",
+  "skill_md": "raw",
+  "quiet": true,
+  "resources_failed": []
+}

@@ -1,0 +1,18 @@
+{
+  "slug": "nousresearch-serving-llms-vllm",
+  "name": "Serving Llms Vllm",
+  "source": "https://github.com/NousResearch/hermes-agent/tree/main/optional-skills/mlops/inference/serving-llms-vllm",
+  "github": "https://github.com/NousResearch/hermes-agent",
+  "license": "MIT",
+  "categories": [
+    "devops",
+    "software-development",
+    "data-analysis"
+  ],
+  "installed_at": "2026-11-24T12:53:50Z",
+  "tool": "skillget",
+  "tool_version": "1.0.0",
+  "skill_md": "raw",
+  "quiet": false,
+  "resources_failed": []
+}

@@ -1,0 +1,18 @@
+{
+  "slug": "affaan-m-change-impact",
+  "name": "Change Impact",
+  "source": "https://github.com/affaan-m/ECC/tree/main/.agents/skills/change-impact",
+  "github": "https://github.com/affaan-m/ECC",
+  "license": "MIT",
+  "categories": [
+    "software-development",
+    "security",
+    "ai-ml"
+  ],
+  "installed_at": "2026-11-22T17:48:30+00:00",
+  "tool": "skillget",
+  "tool_version": "1.0.0",
+  "skill_md": "raw",
+  "quiet": true,
+  "resources_failed": []
+}

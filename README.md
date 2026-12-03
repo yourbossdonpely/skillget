@@ -1,4 +1,6 @@
-# skillget by Don PELY
+# SkillGet by Don PELY
+
+<img src="docs/icon.png" width="128" alt="SkillGet icon">
 
 Harvest open-source AI agent skills from the
 [TypingMind Skills directory](https://www.typingmind.com/skills) and install them as
@@ -15,11 +17,13 @@ Two modes:
 - **Category harvest** — mirror an entire category (`--category`).
 - **Search harvest** — crawl only the hits for a query (`--q`, or a pasted search URL).
 
-## Desktop app (Windows)
+## Desktop app (Windows, macOS, Linux)
 
 [`skillget-desktop/`](skillget-desktop/) is a Tauri 2 app over the same engine: browse the
 16 categories, search the catalog, read a skill's `SKILL.md`, and install it into
-`~/.agents/skills` with quiet mode and the same never-overwrite rules.
+`~/.agents/skills` with quiet mode and the same never-overwrite rules. The installer
+ships a 150-skill starter bundle into the library on first run, and the Installed
+view has an Install All button that downloads a whole category in the background.
 
 ![skillget desktop](skillget-desktop/docs/screenshots/browse.png)
 

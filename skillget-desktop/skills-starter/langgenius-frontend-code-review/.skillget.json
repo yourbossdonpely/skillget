@@ -1,0 +1,51 @@
+{
+  "slug": "langgenius-frontend-code-review",
+  "name": "Frontend Code Review",
+  "source": "https://github.com/langgenius/dify/tree/main/.agents/skills/frontend-code-review",
+  "github": "https://github.com/langgenius/dify",
+  "license": "",
+  "categories": [
+    "software-development",
+    "security",
+    "ai-ml"
+  ],
+  "installed_at": "2026-11-22T18:56:31+00:00",
+  "tool": "skillget",
+  "tool_version": "1.0.0",
+  "skill_md": "generated",
+  "quiet": true,
+  "resources_failed": [
+    {
+      "path": "references/code-quality.md",
+      "error": "HTTP 404"
+    },
+    {
+      "path": "references/component-architecture.md",
+      "error": "HTTP 404"
+    },
+    {
+      "path": "references/accessibility-ui.md",
+      "error": "HTTP 404"
+    },
+    {
+      "path": "references/dify-invariants.md",
+      "error": "HTTP 404"
+    },
+    {
+      "path": "references/data-query-contracts.md",
+      "error": "HTTP 404"
+    },
+    {
+      "path": "references/dify-ui.md",
+      "error": "HTTP 404"
+    },
+    {
+      "path": "references/performance.md",
+      "error": "HTTP 404"
+    },
+    {
+      "path": "references/testing.md",
+      "error": "HTTP 404"
+    }
+  ]
+}

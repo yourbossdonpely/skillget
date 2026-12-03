@@ -1,0 +1,17 @@
+{
+  "slug": "anthropics-web-artifacts-builder",
+  "name": "Web Artifacts Builder",
+  "source": "https://github.com/anthropics/skills/tree/main/skills/web-artifacts-builder",
+  "github": "https://github.com/anthropics/skills",
+  "license": "",
+  "categories": [
+    "software-development",
+    "design"
+  ],
+  "installed_at": "2026-11-22T17:06:41+00:00",
+  "tool": "skillget",
+  "tool_version": "1.0.0",
+  "skill_md": "raw",
+  "quiet": true,
+  "resources_failed": []
+}

@@ -1,0 +1,18 @@
+{
+  "slug": "juliusbrussee-cavecrew",
+  "name": "Cavecrew",
+  "source": "https://github.com/JuliusBrussee/caveman/tree/main/plugins/caveman/skills/cavecrew",
+  "github": "https://github.com/JuliusBrussee/caveman",
+  "license": "",
+  "categories": [
+    "software-development",
+    "business-finance",
+    "security"
+  ],
+  "installed_at": "2026-11-22T18:31:02+00:00",
+  "tool": "skillget",
+  "tool_version": "1.0.0",
+  "skill_md": "raw",
+  "quiet": true,
+  "resources_failed": []
+}

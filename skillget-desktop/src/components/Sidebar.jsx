@@ -4,8 +4,8 @@ export default function Sidebar({ view, onView, categories, category, onCategory
       <div className="brand">
         <span className="brand-mark">sg</span>
         <div>
-          <h1>skillget</h1>
-          <p>Skills for your agent</p>
+          <h1>SkillGet</h1>
+          <p>by Don PELY · Skills for your agent</p>
         </div>
       </div>
 

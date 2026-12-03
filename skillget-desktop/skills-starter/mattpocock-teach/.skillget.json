@@ -1,0 +1,18 @@
+{
+  "slug": "mattpocock-teach",
+  "name": "Teach",
+  "source": "https://github.com/mattpocock/skills/tree/main/skills/productivity/teach",
+  "github": "https://github.com/mattpocock/skills",
+  "license": "MIT",
+  "categories": [
+    "software-development",
+    "design",
+    "education"
+  ],
+  "installed_at": "2026-11-22T18:14:20+00:00",
+  "tool": "skillget",
+  "tool_version": "1.0.0",
+  "skill_md": "raw",
+  "quiet": false,
+  "resources_failed": []
+}

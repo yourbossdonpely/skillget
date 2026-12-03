@@ -1,0 +1,147 @@
+{
+  "slug": "leonxlnx-design-taste-frontend",
+  "name": "Design Taste Frontend",
+  "source": "https://github.com/Leonxlnx/taste-skill/tree/main/skills/taste-skill",
+  "github": "https://github.com/Leonxlnx/taste-skill",
+  "license": "MIT",
+  "categories": [
+    "design",
+    "data-analysis",
+    "marketing"
+  ],
+  "installed_at": "2026-12-02T13:24:33+00:00",
+  "tool": "skillget",
+  "tool_version": "1.0.0",
+  "skill_md": "raw",
+  "quiet": true,
+  "resources_failed": [
+    {
+      "path": "assets/app.css",
+      "error": "HTTP 404"
+    },
+    {
+      "path": "assets/base.js",
+      "error": "HTTP 404"
+    },
+    {
+      "path": "assets/base.css",
+      "error": "HTTP 404"
+    },
+    {
+      "path": "assets/scenes/stage.css",
+      "error": "HTTP 404"
+    },
+    {
+      "path": "assets/charts.js",
+      "error": "HTTP 404"
+    },
+    {
+      "path": "assets/scenes/stage.js",
+      "error": "HTTP 404"
+    },
+    {
+      "path": "evals/evals.json",
+      "error": "HTTP 404"
+    },
+    {
+      "path": "library/app.json",
+      "error": "HTTP 404"
+    },
+    {
+      "path": "library/directions.json",
+      "error": "HTTP 404"
+    },
+    {
+      "path": "library/motions.json",
+      "error": "HTTP 404"
+    },
+    {
+      "path": "library/heroes.json",
+      "error": "HTTP 404"
+    },
+    {
+      "path": "library/photos.json",
+      "error": "HTTP 404"
+    },
+    {
+      "path": "library/sites.json",
+      "error": "HTTP 404"
+    },
+    {
+      "path": "library/sections.json",
+      "error": "HTTP 404"
+    },
+    {
+      "path": "references/app-screens.md",
+      "error": "HTTP 404"
+    },
+    {
+      "path": "references/colour.md",
+      "error": "HTTP 404"
+    },
+    {
+      "path": "references/critique.md",
+      "error": "HTTP 404"
+    },
+    {
+      "path": "references/imagery.md",
+      "error": "HTTP 404"
+    },
+    {
+      "path": "references/layout.md",
+      "error": "HTTP 404"
+    },
+    {
+      "path": "references/research.md",
+      "error": "HTTP 404"
+    },
+    {
+      "path": "references/tells.md",
+      "error": "HTTP 404"
+    },
+    {
+      "path": "references/type.md",
+      "error": "HTTP 404"
+    },
+    {
+      "path": "scripts/assets.mjs",
+      "error": "HTTP 404"
+    },
+    {
+      "path": "scripts/draw.mjs",
+      "error": "HTTP 404"
+    },
+    {
+      "path": "scripts/inspect.mjs",
+      "error": "HTTP 404"
+    },
+    {
+      "path": "scripts/lib/app-draw.mjs",
+      "error": "HTTP 404"
+    },
+    {
+      "path": "scripts/lib/cdp.mjs",
+      "error": "HTTP 404"
+    },
+    {
+      "path": "scripts/lib/inspection-files.mjs",
+      "error": "HTTP 404"
+    },
+    {
+      "path": "scripts/lib/probe.mjs",
+      "error": "HTTP 404"
+    },
+    {
+      "path": "scripts/lib/rules.mjs",
+      "error": "HTTP 404"
+    },
+    {
+      "path": "scripts/lint.mjs",
+      "error": "HTTP 404"
+    },
+    {
+      "path": "scripts/scenes.mjs",
+      "error": "HTTP 404"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "slug": "juliusbrussee-caveman-compress",
+  "name": "Caveman Compress",
+  "source": "https://github.com/JuliusBrussee/caveman/tree/main/plugins/caveman/skills/caveman-compress",
+  "github": "https://github.com/JuliusBrussee/caveman",
+  "license": "",
+  "categories": [
+    "software-development",
+    "devops",
+    "ai-ml"
+  ],
+  "installed_at": "2026-11-22T04:19:27+00:00",
+  "tool": "skillget",
+  "tool_version": "1.0.0",
+  "skill_md": "raw",
+  "resources_failed": [],
+  "quiet": true
+}

@@ -28,6 +28,13 @@ if (process.platform !== "win32") {
 }
 await fs.cp(path.join(ROOT, "server"), path.join(OUT, "server"), { recursive: true });
 await fs.cp(path.join(ROOT, "dist"), path.join(OUT, "frontend"), { recursive: true });
+// Curated starter skills installed into the library on first run (optional).
+try {
+  await fs.cp(path.join(ROOT, "skills-starter"), path.join(OUT, "skills-starter"), { recursive: true });
+  console.log("staged skills-starter");
+} catch {
+  console.log("no skills-starter dir, skipping");
+}
 
 // The engine's only runtime dependency. Without this the installed app fails with
 // ERR_MODULE_NOT_FOUND (the in-repo run finds node_modules by walking up).

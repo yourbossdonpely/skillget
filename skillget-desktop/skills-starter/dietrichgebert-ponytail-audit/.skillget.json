@@ -1,0 +1,17 @@
+{
+  "slug": "dietrichgebert-ponytail-audit",
+  "name": "Ponytail Audit",
+  "source": "https://github.com/DietrichGebert/ponytail/tree/main/skills/ponytail-audit",
+  "github": "https://github.com/DietrichGebert/ponytail",
+  "license": "MIT",
+  "categories": [
+    "security",
+    "ai-ml"
+  ],
+  "installed_at": "2026-11-22T21:22:52+00:00",
+  "tool": "skillget",
+  "tool_version": "1.0.0",
+  "skill_md": "raw",
+  "quiet": true,
+  "resources_failed": []
+}

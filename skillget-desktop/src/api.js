@@ -22,6 +22,13 @@ export const api = {
       body: JSON.stringify({ slug, quiet }),
     }),
   installed: () => request("/api/installed"),
+  installAll: (category) =>
+    request("/api/install-all", {
+      method: "POST",
+      headers: jsonHeaders,
+      body: JSON.stringify({ category }),
+    }),
+  installAllStatus: () => request("/api/install-all"),
 };
 
 export function compact(n) {

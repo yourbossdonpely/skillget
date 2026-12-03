@@ -1,0 +1,18 @@
+{
+  "slug": "nousresearch-huggingface-hub",
+  "name": "Huggingface Hub",
+  "source": "https://github.com/NousResearch/hermes-agent/tree/main/optional-skills/mlops/models/huggingface-hub",
+  "github": "https://github.com/NousResearch/hermes-agent",
+  "license": "MIT",
+  "categories": [
+    "software-development",
+    "devops",
+    "data-analysis"
+  ],
+  "installed_at": "2026-11-22T04:19:25+00:00",
+  "tool": "skillget",
+  "tool_version": "1.0.0",
+  "skill_md": "generated",
+  "resources_failed": [],
+  "quiet": true
+}

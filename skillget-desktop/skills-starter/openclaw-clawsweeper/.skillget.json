@@ -1,0 +1,18 @@
+{
+  "slug": "openclaw-clawsweeper",
+  "name": "Clawsweeper",
+  "source": "https://github.com/openclaw/openclaw/tree/main/.agents/skills/clawsweeper",
+  "github": "https://github.com/openclaw/openclaw",
+  "license": "",
+  "categories": [
+    "software-development",
+    "devops",
+    "ai-ml"
+  ],
+  "installed_at": "2026-11-22T04:19:24+00:00",
+  "tool": "skillget",
+  "tool_version": "1.0.0",
+  "skill_md": "raw",
+  "resources_failed": [],
+  "quiet": true
+}

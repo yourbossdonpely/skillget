@@ -1,0 +1,18 @@
+{
+  "slug": "affaan-m-quarkus-verification",
+  "name": "Quarkus Verification",
+  "source": "https://github.com/affaan-m/ECC/tree/main/docs/es/skills/quarkus-verification",
+  "github": "https://github.com/affaan-m/ECC",
+  "license": "MIT",
+  "categories": [
+    "software-development",
+    "security",
+    "ai-ml"
+  ],
+  "installed_at": "2026-11-22T17:48:32+00:00",
+  "tool": "skillget",
+  "tool_version": "1.0.0",
+  "skill_md": "raw",
+  "quiet": true,
+  "resources_failed": []
+}

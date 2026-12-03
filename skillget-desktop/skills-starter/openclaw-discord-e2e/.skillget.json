@@ -1,0 +1,18 @@
+{
+  "slug": "openclaw-discord-e2e",
+  "name": "Discord E2e",
+  "source": "https://github.com/openclaw/openclaw/tree/main/.agents/skills/discord-e2e",
+  "github": "https://github.com/openclaw/openclaw",
+  "license": "",
+  "categories": [
+    "testing-qa",
+    "security",
+    "communication"
+  ],
+  "installed_at": "2026-11-22T21:22:53+00:00",
+  "tool": "skillget",
+  "tool_version": "1.0.0",
+  "skill_md": "raw",
+  "quiet": true,
+  "resources_failed": []
+}

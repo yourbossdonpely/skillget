@@ -1,0 +1,26 @@
+{
+  "slug": "anthropics-claude-opus-4-5-migration",
+  "name": "Claude Opus 4 5 Migration",
+  "source": "https://github.com/anthropics/claude-code/tree/main/plugins/claude-opus-4-5-migration/skills/claude-opus-4-5-migration",
+  "github": "https://github.com/anthropics/claude-code",
+  "license": "",
+  "categories": [
+    "software-development",
+    "devops"
+  ],
+  "installed_at": "2026-11-22T04:19:27+00:00",
+  "tool": "skillget",
+  "tool_version": "1.0.0",
+  "skill_md": "generated",
+  "resources_failed": [
+    {
+      "path": "references/prompt-snippets.md",
+      "error": "HTTP 404"
+    },
+    {
+      "path": "references/effort.md",
+      "error": "HTTP 404"
+    }
+  ],
+  "quiet": true
+}

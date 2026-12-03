@@ -1,0 +1,18 @@
+{
+  "slug": "nousresearch-tldraw-offline",
+  "name": "Tldraw Offline",
+  "source": "https://github.com/NousResearch/hermes-agent/tree/main/optional-skills/creative/tldraw-offline",
+  "github": "https://github.com/NousResearch/hermes-agent",
+  "license": "MIT",
+  "categories": [
+    "software-development",
+    "design",
+    "ai-ml"
+  ],
+  "installed_at": "2026-11-22T17:13:35+00:00",
+  "tool": "skillget",
+  "tool_version": "1.0.0",
+  "skill_md": "raw",
+  "quiet": true,
+  "resources_failed": []
+}

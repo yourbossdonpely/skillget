@@ -1,0 +1,18 @@
+{
+  "slug": "nousresearch-sketch",
+  "name": "Sketch",
+  "source": "https://github.com/NousResearch/hermes-agent/tree/main/optional-skills/creative/sketch",
+  "github": "https://github.com/NousResearch/hermes-agent",
+  "license": "MIT",
+  "categories": [
+    "design",
+    "productivity",
+    "ai-ml"
+  ],
+  "installed_at": "2026-12-02T12:55:44+00:00",
+  "tool": "skillget",
+  "tool_version": "1.0.0",
+  "skill_md": "raw",
+  "quiet": true,
+  "resources_failed": []
+}

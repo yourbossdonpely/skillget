@@ -1,0 +1,16 @@
+{
+  "slug": "garrytan-autoplan",
+  "name": "Autoplan",
+  "source": "https://github.com/garrytan/gstack/tree/main/autoplan",
+  "github": "https://github.com/garrytan/gstack",
+  "license": "MIT",
+  "categories": [
+    "design"
+  ],
+  "installed_at": "2026-12-02T12:54:46+00:00",
+  "tool": "skillget",
+  "tool_version": "1.0.0",
+  "skill_md": "raw",
+  "quiet": true,
+  "resources_failed": []
+}

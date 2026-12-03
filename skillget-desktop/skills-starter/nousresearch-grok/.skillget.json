@@ -1,0 +1,18 @@
+{
+  "slug": "nousresearch-grok",
+  "name": "Grok",
+  "source": "https://github.com/NousResearch/hermes-agent/tree/main/optional-skills/autonomous-ai-agents/grok",
+  "github": "https://github.com/NousResearch/hermes-agent",
+  "license": "MIT",
+  "categories": [
+    "devops",
+    "software-development",
+    "ai-ml"
+  ],
+  "installed_at": "2026-11-22T04:19:23+00:00",
+  "tool": "skillget",
+  "tool_version": "1.0.0",
+  "skill_md": "raw",
+  "resources_failed": [],
+  "quiet": true
+}

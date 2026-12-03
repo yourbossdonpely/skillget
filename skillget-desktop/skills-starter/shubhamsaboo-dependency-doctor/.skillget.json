@@ -1,0 +1,17 @@
+{
+  "slug": "shubhamsaboo-dependency-doctor",
+  "name": "Dependency Doctor",
+  "source": "https://github.com/Shubhamsaboo/awesome-llm-apps/tree/main/agent_skills/dependency-doctor",
+  "github": "https://github.com/Shubhamsaboo/awesome-llm-apps",
+  "license": "Apache-2.0",
+  "categories": [
+    "security",
+    "ai-ml"
+  ],
+  "installed_at": "2026-11-22T21:22:53+00:00",
+  "tool": "skillget",
+  "tool_version": "1.0.0",
+  "skill_md": "raw",
+  "quiet": true,
+  "resources_failed": []
+}

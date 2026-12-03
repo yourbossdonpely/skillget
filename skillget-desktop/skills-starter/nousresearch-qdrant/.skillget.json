@@ -1,0 +1,27 @@
+{
+  "slug": "nousresearch-qdrant",
+  "name": "Qdrant",
+  "source": "https://github.com/NousResearch/hermes-agent/tree/main/optional-skills/mlops/qdrant",
+  "github": "https://github.com/NousResearch/hermes-agent",
+  "license": "MIT",
+  "categories": [
+    "software-development",
+    "devops",
+    "ai-ml"
+  ],
+  "installed_at": "2026-11-22T04:19:26+00:00",
+  "tool": "skillget",
+  "tool_version": "1.0.0",
+  "skill_md": "generated",
+  "resources_failed": [
+    {
+      "path": "references/advanced-usage.md",
+      "error": "HTTP 404"
+    },
+    {
+      "path": "references/troubleshooting.md",
+      "error": "HTTP 404"
+    }
+  ],
+  "quiet": true
+}

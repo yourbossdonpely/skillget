@@ -1,0 +1,17 @@
+{
+  "slug": "nexu-io-flowai-live-dashboard-template",
+  "name": "Flowai Live Dashboard Template",
+  "source": "https://github.com/nexu-io/open-design/tree/main/design-templates/flowai-live-dashboard-template",
+  "github": "https://github.com/nexu-io/open-design",
+  "license": "Apache-2.0",
+  "categories": [
+    "design",
+    "productivity"
+  ],
+  "installed_at": "2026-12-02T12:52:20+00:00",
+  "tool": "skillget",
+  "tool_version": "1.0.0",
+  "skill_md": "raw",
+  "quiet": true,
+  "resources_failed": []
+}

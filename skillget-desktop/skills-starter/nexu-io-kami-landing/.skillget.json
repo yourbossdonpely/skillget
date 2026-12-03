@@ -1,0 +1,16 @@
+{
+  "slug": "nexu-io-kami-landing",
+  "name": "Kami Landing",
+  "source": "https://github.com/nexu-io/open-design/tree/main/design-templates/kami-landing",
+  "github": "https://github.com/nexu-io/open-design",
+  "license": "Apache-2.0",
+  "categories": [
+    "design"
+  ],
+  "installed_at": "2026-12-02T12:52:18+00:00",
+  "tool": "skillget",
+  "tool_version": "1.0.0",
+  "skill_md": "raw",
+  "quiet": true,
+  "resources_failed": []
+}

@@ -1,0 +1,17 @@
+{
+  "slug": "openclaw-canvas",
+  "name": "Canvas",
+  "source": "https://github.com/openclaw/openclaw/tree/main/extensions/canvas/skills/canvas",
+  "github": "https://github.com/openclaw/openclaw",
+  "license": "",
+  "categories": [
+    "design",
+    "ai-ml"
+  ],
+  "installed_at": "2026-12-02T12:53:06+00:00",
+  "tool": "skillget",
+  "tool_version": "1.0.0",
+  "skill_md": "raw",
+  "quiet": true,
+  "resources_failed": []
+}

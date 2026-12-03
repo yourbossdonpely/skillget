@@ -1,0 +1,22 @@
+{
+  "slug": "nousresearch-pinecone",
+  "name": "Pinecone",
+  "source": "https://github.com/NousResearch/hermes-agent/tree/main/optional-skills/mlops/pinecone",
+  "github": "https://github.com/NousResearch/hermes-agent",
+  "license": "MIT",
+  "categories": [
+    "devops",
+    "ai-ml"
+  ],
+  "installed_at": "2026-11-22T04:19:28+00:00",
+  "tool": "skillget",
+  "tool_version": "1.0.0",
+  "skill_md": "generated",
+  "resources_failed": [
+    {
+      "path": "references/deployment.md",
+      "error": "HTTP 404"
+    }
+  ],
+  "quiet": true
+}

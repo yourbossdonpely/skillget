@@ -1,0 +1,17 @@
+{
+  "slug": "nousresearch-setup-wizard-generator",
+  "name": "Setup Wizard Generator",
+  "source": "https://github.com/NousResearch/hermes-agent/tree/main/optional-skills/devops/setup-wizard-generator",
+  "github": "https://github.com/NousResearch/hermes-agent",
+  "license": "MIT",
+  "categories": [
+    "devops",
+    "ai-ml"
+  ],
+  "installed_at": "2026-11-22T04:19:23+00:00",
+  "tool": "skillget",
+  "tool_version": "1.0.0",
+  "skill_md": "raw",
+  "resources_failed": [],
+  "quiet": true
+}

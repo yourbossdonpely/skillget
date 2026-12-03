@@ -1,0 +1,17 @@
+{
+  "slug": "ruvnet-v3-core-implementation",
+  "name": "V3 Core Implementation",
+  "source": "https://github.com/ruvnet/RuView/tree/main/.claude/skills/v3-core-implementation",
+  "github": "https://github.com/ruvnet/RuView",
+  "license": "MIT",
+  "categories": [
+    "software-development",
+    "devops"
+  ],
+  "installed_at": "2026-11-22T04:19:29+00:00",
+  "tool": "skillget",
+  "tool_version": "1.0.0",
+  "skill_md": "raw",
+  "resources_failed": [],
+  "quiet": true
+}

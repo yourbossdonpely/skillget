@@ -1,0 +1,16 @@
+{
+  "slug": "garrytan-design-shotgun",
+  "name": "Design Shotgun",
+  "source": "https://github.com/garrytan/gstack/tree/main/design-shotgun",
+  "github": "https://github.com/garrytan/gstack",
+  "license": "MIT",
+  "categories": [
+    "design"
+  ],
+  "installed_at": "2026-12-02T12:54:45+00:00",
+  "tool": "skillget",
+  "tool_version": "1.0.0",
+  "skill_md": "raw",
+  "quiet": true,
+  "resources_failed": []
+}

@@ -1,0 +1,18 @@
+{
+  "slug": "affaan-m-quarkus-security",
+  "name": "Quarkus Security",
+  "source": "https://github.com/affaan-m/ECC/tree/main/docs/es/skills/quarkus-security",
+  "github": "https://github.com/affaan-m/ECC",
+  "license": "MIT",
+  "categories": [
+    "security",
+    "ai-ml",
+    "productivity"
+  ],
+  "installed_at": "2026-11-22T21:22:53+00:00",
+  "tool": "skillget",
+  "tool_version": "1.0.0",
+  "skill_md": "raw",
+  "quiet": true,
+  "resources_failed": []
+}

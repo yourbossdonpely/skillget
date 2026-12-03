@@ -1,0 +1,16 @@
+{
+  "slug": "vercel-insight-error-page",
+  "name": "Insight Error Page",
+  "source": "https://github.com/vercel/next.js/tree/canary/.agents/skills/insight-error-page",
+  "github": "https://github.com/vercel/next.js",
+  "license": "MIT",
+  "categories": [
+    "devops"
+  ],
+  "installed_at": "2026-11-22T04:19:25+00:00",
+  "tool": "skillget",
+  "tool_version": "1.0.0",
+  "skill_md": "raw",
+  "resources_failed": [],
+  "quiet": true
+}

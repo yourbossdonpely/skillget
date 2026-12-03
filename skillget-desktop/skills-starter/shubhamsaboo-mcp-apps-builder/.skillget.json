@@ -1,0 +1,18 @@
+{
+  "slug": "shubhamsaboo-mcp-apps-builder",
+  "name": "Mcp Apps Builder",
+  "source": "https://github.com/Shubhamsaboo/awesome-llm-apps/tree/main/generative_ui_agents/ai-mcp-app-builder/apps/mcp-use-server/.agent/skills/mcp-apps-builder",
+  "github": "https://github.com/Shubhamsaboo/awesome-llm-apps",
+  "license": "Apache-2.0",
+  "categories": [
+    "devops",
+    "software-development",
+    "security"
+  ],
+  "installed_at": "2026-11-22T04:19:28+00:00",
+  "tool": "skillget",
+  "tool_version": "1.0.0",
+  "skill_md": "raw",
+  "resources_failed": [],
+  "quiet": true
+}

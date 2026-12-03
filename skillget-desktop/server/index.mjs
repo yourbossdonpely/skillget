@@ -23,6 +23,27 @@ const MANIFEST_PATH = path.join(STATE, "manifest.json");
 const PORT = Number(process.env.SKILLGET_PORT) || 5179;
 const PROD = process.argv.includes("--prod");
 
+// Curated starter bundle shipped with the installer: <resources>/skills-starter
+// in production, skillget-desktop/skills-starter in dev.
+const STARTER_DIR = PROD
+  ? path.join(path.dirname(FRONTEND), "skills-starter")
+  : path.join(ROOT, "skills-starter");
+const STARTER_MARKER = path.join(STATE, "starter-installed.json");
+
+// Bulk install-all job state (one at a time; progress is pollable).
+const installAllState = {
+  running: false,
+  category: null,
+  done: 0,
+  total: 0,
+  ok: 0,
+  skipped: 0,
+  errorCount: 0,
+  errors: [],
+  startedAt: null,
+  finishedAt: null,
+};
+
 // TypingMind's own category slugs. The site renders these client-side, so the
 // list is declared here and each count is read live from the catalog endpoint.
 const CATEGORIES = [
@@ -336,7 +357,175 @@ async function handleApi(req, res, url) {
     return sendJson(res, 200, await installedList());
   }
 
+  if (req.method === "GET" && route === "/api/install-all") {
+    return sendJson(res, 200, { ...installAllState });
+  }
+
+  if (req.method === "POST" && route === "/api/install-all") {
+    const body = await readBody(req);
+    const category = String(body.category ?? "").trim();
+    if (!category) return sendJson(res, 400, { error: "category is required" });
+    if (installAllState.running) {
+      return sendJson(res, 409, { error: "an install-all job is already running" });
+    }
+    startInstallAll(category).catch((err) => {
+      installAllState.running = false;
+      installAllState.finishedAt = new Date().toISOString();
+      installAllState.errors.push(String(err?.message ?? err).slice(0, 300));
+    });
+    return sendJson(res, 202, { started: true, category });
+  }
+
   return sendJson(res, 404, { error: `no route: ${req.method} ${route}` });
+}
+
+/** First run: copy the bundled starter skills into the live library. */
+async function installStarterIfNeeded() {
+  try {
+    await fs.stat(STARTER_MARKER);
+    return { already: true };
+  } catch {
+    /* no marker: install */
+  }
+  let entries = [];
+  try {
+    entries = await fs.readdir(STARTER_DIR, { withFileTypes: true });
+  } catch {
+    return { already: false, installed: 0, skipped: 0, missing: true };
+  }
+  const manifest = await Manifest.load(MANIFEST_PATH);
+  let installed = 0;
+  let skipped = 0;
+  for (const entry of entries) {
+    if (!entry.isDirectory() || entry.name.startsWith(".")) continue;
+    const src = path.join(STARTER_DIR, entry.name);
+    try {
+      await fs.stat(path.join(src, "SKILL.md"));
+    } catch {
+      continue;
+    }
+    const target = path.join(DEST, entry.name);
+    try {
+      await fs.stat(target);
+      skipped += 1;
+      continue;
+    } catch {
+      /* not present: install */
+    }
+    let provenance = {};
+    try {
+      provenance = JSON.parse(await fs.readFile(path.join(src, ".skillget.json"), "utf8"));
+    } catch {
+      /* no provenance: still install */
+    }
+    const slug = provenance.slug || entry.name;
+    await fs.cp(src, target, { recursive: true });
+    manifest.mark(slug, {
+      status: "ok",
+      folder: entry.name,
+      name: provenance.name ?? slug,
+      source: provenance.source ?? "bundled-starter",
+      license: provenance.license ?? "",
+      categories: provenance.categories ?? [],
+      skill_md: provenance.skill_md ?? "raw",
+      files: 0,
+      quiet: true,
+    });
+    installed += 1;
+  }
+  await manifest.save();
+  await fs.mkdir(STATE, { recursive: true });
+  await fs.writeFile(
+    STARTER_MARKER,
+    JSON.stringify({ at: new Date().toISOString(), installed, skipped }),
+  );
+  console.log(`starter bundle: installed ${installed}, skipped ${skipped}`);
+  return { already: false, installed, skipped };
+}
+
+async function onDiskSkillMd(folder) {
+  try {
+    const stat = await fs.stat(path.join(DEST, folder, "SKILL.md"));
+    return stat.size > 0;
+  } catch {
+    return false;
+  }
+}
+
+/** Bulk-install every skill in one TypingMind category (background job). */
+async function startInstallAll(category) {
+  Object.assign(installAllState, {
+    running: true,
+    category,
+    done: 0,
+    total: 0,
+    ok: 0,
+    skipped: 0,
+    errorCount: 0,
+    errors: [],
+    startedAt: new Date().toISOString(),
+    finishedAt: null,
+  });
+  const manifest = await Manifest.load(MANIFEST_PATH);
+  const first = await withBuild((b) => listCategory({ category, page: 1, sort: "stars", build: b }));
+  installAllState.total = first.totalCount;
+  const pages = Math.min(200, Math.max(1, Math.ceil(first.totalCount / 51)));
+  const seen = new Set();
+  const todo = [];
+  for (let page = 1; page <= pages; page += 1) {
+    const data = page === 1 ? first : await listCategory({ category, page, sort: "stars", build: buildCache.value });
+    if (!data.skills.length) break;
+    for (const skill of data.skills) {
+      if (!skill.slug || seen.has(skill.slug)) continue;
+      seen.add(skill.slug);
+      todo.push(skill);
+    }
+  }
+  const owned = new Set(
+    Object.values(manifest.data.skills).map((e) => e.folder).filter(Boolean),
+  );
+  await mapLimit(todo, 6, async (skill) => {
+    const slug = skill.slug;
+    try {
+      const existing = manifest.get(slug);
+      if (existing?.folder && existing.status === "ok" && (await onDiskSkillMd(existing.folder))) {
+        installAllState.skipped += 1;
+        return;
+      }
+      const detail = await withBuild((b) => fetchDetail(slug, b));
+      const folder = await pickFolder(DEST, slug, manifest, owned);
+      owned.add(folder);
+      const result = await installSkill(detail, DEST, { folder, quiet: true });
+      if (result.status !== "ok") throw new Error(result.error || "install failed");
+      manifest.mark(slug, {
+        status: "ok",
+        folder: result.folder,
+        name: result.name,
+        source: result.source,
+        license: result.license,
+        categories: result.categories,
+        skill_md: result.skillMd,
+        files: result.files,
+        quiet: result.quiet,
+      });
+      installAllState.ok += 1;
+    } catch (err) {
+      installAllState.errorCount += 1;
+      if (installAllState.errors.length < 20) {
+        installAllState.errors.push(`${slug}: ${String(err?.message ?? err).slice(0, 200)}`);
+      }
+    } finally {
+      installAllState.done += 1;
+      if (installAllState.done % 20 === 0) await manifest.save();
+    }
+  });
+  await manifest.save();
+  installAllState.running = false;
+  installAllState.finishedAt = new Date().toISOString();
+  console.log(
+    `install-all ${category}: ok=${installAllState.ok} skipped=${installAllState.skipped} ` +
+    `errors=${installAllState.errorCount}`,
+  );
 }
 
 async function main() {
@@ -368,6 +557,9 @@ async function main() {
     }
   });
 
+  await installStarterIfNeeded().catch((err) => {
+    console.error(`[starter] ${err.message}`);
+  });
   server.listen(PORT, "127.0.0.1", () => {
     console.log(`skillget-desktop on http://127.0.0.1:${PORT}`);
     console.log(`destination: ${DEST}`);

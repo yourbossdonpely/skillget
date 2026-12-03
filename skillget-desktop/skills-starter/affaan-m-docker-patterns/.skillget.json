@@ -1,0 +1,18 @@
+{
+  "slug": "affaan-m-docker-patterns",
+  "name": "Docker Patterns",
+  "source": "https://github.com/affaan-m/ECC/tree/main/docs/es/skills/docker-patterns",
+  "github": "https://github.com/affaan-m/ECC",
+  "license": "MIT",
+  "categories": [
+    "devops",
+    "ai-ml",
+    "productivity"
+  ],
+  "installed_at": "2026-11-22T04:19:23+00:00",
+  "tool": "skillget",
+  "tool_version": "1.0.0",
+  "skill_md": "raw",
+  "resources_failed": [],
+  "quiet": true
+}

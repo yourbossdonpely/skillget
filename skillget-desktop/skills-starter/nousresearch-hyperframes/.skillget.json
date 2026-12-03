@@ -1,0 +1,43 @@
+{
+  "slug": "nousresearch-hyperframes",
+  "name": "Hyperframes",
+  "source": "https://github.com/NousResearch/hermes-agent/tree/main/optional-skills/creative/hyperframes",
+  "github": "https://github.com/NousResearch/hermes-agent",
+  "license": "Apache-2.0",
+  "categories": [
+    "design",
+    "media",
+    "ai-ml"
+  ],
+  "installed_at": "2026-12-02T12:56:28+00:00",
+  "tool": "skillget",
+  "tool_version": "1.0.0",
+  "skill_md": "raw",
+  "quiet": true,
+  "resources_failed": [
+    {
+      "path": "references/cli.md",
+      "error": "HTTP 429"
+    },
+    {
+      "path": "references/features.md",
+      "error": "HTTP 429"
+    },
+    {
+      "path": "references/composition.md",
+      "error": "HTTP 429"
+    },
+    {
+      "path": "references/gsap.md",
+      "error": "HTTP 429"
+    },
+    {
+      "path": "references/troubleshooting.md",
+      "error": "HTTP 429"
+    },
+    {
+      "path": "references/website-to-video.md",
+      "error": "HTTP 429"
+    }
+  ]
+}

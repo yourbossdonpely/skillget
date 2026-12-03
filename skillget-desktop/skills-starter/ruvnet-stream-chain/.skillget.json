@@ -1,0 +1,17 @@
+{
+  "slug": "ruvnet-stream-chain",
+  "name": "Stream Chain",
+  "source": "https://github.com/ruvnet/RuView/tree/main/.claude/skills/stream-chain",
+  "github": "https://github.com/ruvnet/RuView",
+  "license": "MIT",
+  "categories": [
+    "software-development",
+    "security"
+  ],
+  "installed_at": "2026-11-22T17:09:54+00:00",
+  "tool": "skillget",
+  "tool_version": "1.0.0",
+  "skill_md": "raw",
+  "quiet": true,
+  "resources_failed": []
+}

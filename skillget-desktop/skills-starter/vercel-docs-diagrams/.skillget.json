@@ -1,0 +1,17 @@
+{
+  "slug": "vercel-docs-diagrams",
+  "name": "Docs Diagrams",
+  "source": "https://github.com/vercel/next.js/tree/canary/.agents/skills/docs-diagrams",
+  "github": "https://github.com/vercel/next.js",
+  "license": "MIT",
+  "categories": [
+    "design",
+    "productivity"
+  ],
+  "installed_at": "2026-12-02T13:00:58+00:00",
+  "tool": "skillget",
+  "tool_version": "1.0.0",
+  "skill_md": "raw",
+  "quiet": false,
+  "resources_failed": []
+}

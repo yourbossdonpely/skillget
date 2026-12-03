@@ -1,0 +1,54 @@
+{
+  "slug": "anthropics-command-development-2",
+  "name": "Command Development",
+  "source": "https://github.com/anthropics/claude-code/tree/main/plugins/plugin-dev/skills/command-development",
+  "github": "https://github.com/anthropics/claude-code",
+  "license": "",
+  "categories": [
+    "security",
+    "software-development"
+  ],
+  "installed_at": "2026-11-22T17:06:46+00:00",
+  "tool": "skillget",
+  "tool_version": "1.0.0",
+  "skill_md": "generated",
+  "quiet": true,
+  "resources_failed": [
+    {
+      "path": "examples/simple-commands.md",
+      "error": "HTTP 404"
+    },
+    {
+      "path": "examples/plugin-commands.md",
+      "error": "HTTP 404"
+    },
+    {
+      "path": "references/advanced-workflows.md",
+      "error": "HTTP 404"
+    },
+    {
+      "path": "references/documentation-patterns.md",
+      "error": "HTTP 404"
+    },
+    {
+      "path": "references/frontmatter-reference.md",
+      "error": "HTTP 404"
+    },
+    {
+      "path": "references/interactive-commands.md",
+      "error": "HTTP 404"
+    },
+    {
+      "path": "references/marketplace-considerations.md",
+      "error": "HTTP 404"
+    },
+    {
+      "path": "references/plugin-features-reference.md",
+      "error": "HTTP 404"
+    },
+    {
+      "path": "references/testing-strategies.md",
+      "error": "HTTP 404"
+    }
+  ]
+}
