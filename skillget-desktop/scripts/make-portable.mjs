@@ -37,3 +37,5 @@ if (result.status !== 0) process.exit(result.status ?? 1);
 
 const stat = await fs.stat(archive);
 console.log(`portable archive: ${archive} (${(stat.size / 1024 / 1024).toFixed(1)} MB)`);
+// Remove the staging dir so release-upload globs only match the archive.
+await fs.rm(STAGE, { recursive: true, force: true });

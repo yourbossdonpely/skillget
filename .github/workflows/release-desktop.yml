@@ -22,13 +22,13 @@ jobs:
         include:
           - os: windows-latest
             bundles: nsis
-            glob: "skillget-desktop/src-tauri/target/release/bundle/nsis/*setup.exe skillget-desktop/src-tauri/target/portable/*"
+            glob: "skillget-desktop/src-tauri/target/release/bundle/nsis/*setup.exe skillget-desktop/src-tauri/target/portable/*.zip"
           - os: macos-latest
             bundles: dmg
-            glob: "skillget-desktop/src-tauri/target/release/bundle/dmg/*.dmg skillget-desktop/src-tauri/target/portable/*"
+            glob: "skillget-desktop/src-tauri/target/release/bundle/dmg/*.dmg skillget-desktop/src-tauri/target/portable/*.tar.gz"
           - os: ubuntu-22.04
             bundles: appimage
-            glob: "skillget-desktop/src-tauri/target/release/bundle/appimage/*.AppImage skillget-desktop/src-tauri/target/portable/*"
+            glob: "skillget-desktop/src-tauri/target/release/bundle/appimage/*.AppImage skillget-desktop/src-tauri/target/portable/*.tar.gz"
     runs-on: ${{ matrix.os }}
     defaults:
       run:
