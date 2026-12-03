@@ -26,9 +26,11 @@ jobs:
             glob: "skillget-desktop/src-tauri/target/release/bundle/nsis/*setup.exe skillget-desktop/src-tauri/target/release/bundle/nsis/*.sig skillget-desktop/src-tauri/target/portable/*.zip"
           - os: macos-latest
             bundles: app,dmg,updater
+            mac_arch: aarch64
             glob: "skillget-desktop/src-tauri/target/release/bundle/dmg/*.dmg skillget-desktop/src-tauri/target/release/bundle/macos/*.tar.gz* skillget-desktop/src-tauri/target/portable/*.tar.gz"
           - os: macos-15-intel
             bundles: app,dmg,updater
+            mac_arch: x64
             glob: "skillget-desktop/src-tauri/target/release/bundle/dmg/*.dmg skillget-desktop/src-tauri/target/release/bundle/macos/*.tar.gz* skillget-desktop/src-tauri/target/portable/*.tar.gz"
           - os: ubuntu-22.04
             bundles: appimage,updater
@@ -59,6 +61,18 @@ jobs:
         env:
           TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
       - run: npm run app:portable
+      - name: Tag mac updater archives with arch
+        if: runner.os == 'macOS'
+        shell: bash
+        working-directory: .
+        run: |
+          for f in skillget-desktop/src-tauri/target/release/bundle/macos/*.app.tar.gz*; do
+            [ -e "$f" ] || continue
+            mv "$f" "${f%.app.tar.gz*}_${MAC_ARCH}.app.tar.gz${f##*.app.tar.gz}"
+          done
+          ls skillget-desktop/src-tauri/target/release/bundle/macos/
+        env:
+          MAC_ARCH: ${{ matrix.mac_arch }}
       - name: Upload to release
         shell: bash
         working-directory: .
