@@ -19,7 +19,13 @@ try {
 
 await fs.rm(OUT, { recursive: true, force: true });
 await fs.mkdir(OUT, { recursive: true });
+// Staged under both names so one tauri.conf works on every OS; the Rust
+// launcher picks its platform's binary. Identical bytes, ~0 compressed cost.
 await fs.copyFile(node, path.join(OUT, "node.exe"));
+await fs.copyFile(node, path.join(OUT, "node"));
+if (process.platform !== "win32") {
+  await fs.chmod(path.join(OUT, "node"), 0o755);
+}
 await fs.cp(path.join(ROOT, "server"), path.join(OUT, "server"), { recursive: true });
 await fs.cp(path.join(ROOT, "dist"), path.join(OUT, "frontend"), { recursive: true });
 

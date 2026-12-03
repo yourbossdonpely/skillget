@@ -57,6 +57,22 @@ fn health_ok(port: u16) -> bool {
     }
 }
 
+/// Bundled Node binary name: `node.exe` on Windows, `node` elsewhere.
+/// Both names are staged by prepare-sidecar.mjs, so fall back to the other
+/// if the platform's own is missing.
+fn node_bin(res: &Path) -> PathBuf {
+    #[cfg(windows)]
+    let (first, second) = ("node.exe", "node");
+    #[cfg(not(windows))]
+    let (first, second) = ("node", "node.exe");
+    let primary = res.join(first);
+    if primary.exists() {
+        primary
+    } else {
+        res.join(second)
+    }
+}
+
 /// Windows hands back verbatim `\\?\C:\...` paths; Node cannot resolve a module
 /// argument in that form, so the prefix is stripped before it reaches the engine.
 fn plain(path: PathBuf) -> PathBuf {
@@ -100,8 +116,9 @@ fn main() {
             } else {
                 // Tauri copies `bundle.resources` entries under `<resource_dir>/resources`.
                 let res = plain(app.path().resource_dir()?.join("resources"));
+                let node = node_bin(&res);
                 (
-                    res.join("node.exe"),
+                    node,
                     res.join("server").join("index.mjs"),
                     res.clone(),
                     Some(res.join("frontend")),
