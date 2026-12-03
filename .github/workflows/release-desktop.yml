@@ -26,10 +26,10 @@ jobs:
             glob: "skillget-desktop/src-tauri/target/release/bundle/nsis/*setup.exe skillget-desktop/src-tauri/target/release/bundle/nsis/*.sig skillget-desktop/src-tauri/target/portable/*.zip"
           - os: macos-latest
             bundles: dmg,updater
-            glob: "skillget-desktop/src-tauri/target/release/bundle/dmg/*.dmg skillget-desktop/src-tauri/target/release/bundle/dmg/*.sig skillget-desktop/src-tauri/target/portable/*.tar.gz"
+            glob: "skillget-desktop/src-tauri/target/release/bundle/dmg/*.dmg skillget-desktop/src-tauri/target/release/bundle/macos/*.tar.gz* skillget-desktop/src-tauri/target/portable/*.tar.gz"
           - os: macos-15-intel
             bundles: dmg,updater
-            glob: "skillget-desktop/src-tauri/target/release/bundle/dmg/*.dmg skillget-desktop/src-tauri/target/release/bundle/dmg/*.sig skillget-desktop/src-tauri/target/portable/*.tar.gz"
+            glob: "skillget-desktop/src-tauri/target/release/bundle/dmg/*.dmg skillget-desktop/src-tauri/target/release/bundle/macos/*.tar.gz* skillget-desktop/src-tauri/target/portable/*.tar.gz"
           - os: ubuntu-22.04
             bundles: appimage,updater
             glob: "skillget-desktop/src-tauri/target/release/bundle/appimage/*.AppImage skillget-desktop/src-tauri/target/release/bundle/appimage/*.sig skillget-desktop/src-tauri/target/portable/*.tar.gz"
@@ -96,8 +96,8 @@ jobs:
           owner_repo = os.environ.get("GITHUB_REPOSITORY", "yourbossdonpely/skillget")
           base = f"https://github.com/{owner_repo}/releases/download/{tag}"
           match = {
-              "darwin-aarch64": "aarch64.dmg.sig",
-              "darwin-x86_64": "x64.dmg.sig",
+              "darwin-aarch64": "aarch64.app.tar.gz.sig",
+              "darwin-x86_64": "x64.app.tar.gz.sig",
               "linux-x86_64": ".AppImage.sig",
               "windows-x86_64": "-setup.exe.sig",
           }
