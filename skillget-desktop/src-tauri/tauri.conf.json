@@ -17,7 +17,10 @@
   },
   "bundle": {
     "active": true,
-    "targets": ["nsis"],
+    "targets": [
+      "nsis"
+    ],
+    "createUpdaterArtifacts": true,
     "icon": [
       "icons/32x32.png",
       "icons/128x128.png",
@@ -35,7 +38,9 @@
     "windows": {
       "nsis": {
         "installMode": "currentUser",
-        "languages": ["English"]
+        "languages": [
+          "English"
+        ]
       }
     }
   },
@@ -45,7 +50,7 @@
       "endpoints": [
         "https://github.com/yourbossdonpely/skillget/releases/latest/download/latest.json"
       ],
-      "pubkey": "RWDUm2nZmUmR62Nz046Y0rFOdksM3;b8uxFr7FADZ3gzh8BLgirVN0rXhVm",
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDM3QjYxRTk5NkU2NjlGRDkKUldUWm4yWnVtUjYyTno0NjRZMHJGT0dkc003bDh1eUZyN0ZBRFozZ3poOEJMZ2lyVk4wclh2Vm0K",
       "windows": {
         "installMode": "passive"
       }

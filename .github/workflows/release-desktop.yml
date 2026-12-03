@@ -21,13 +21,13 @@ jobs:
       matrix:
         include:
           - os: windows-latest
-            bundles: nsis
+            bundles: nsis,updater
             glob: "skillget-desktop/src-tauri/target/release/bundle/nsis/*setup.exe skillget-desktop/src-tauri/target/release/bundle/nsis/*.sig skillget-desktop/src-tauri/target/portable/*.zip"
           - os: macos-latest
-            bundles: dmg
+            bundles: dmg,updater
             glob: "skillget-desktop/src-tauri/target/release/bundle/dmg/*.dmg skillget-desktop/src-tauri/target/release/bundle/dmg/*.sig skillget-desktop/src-tauri/target/portable/*.tar.gz"
           - os: ubuntu-22.04
-            bundles: appimage
+            bundles: appimage,updater
             glob: "skillget-desktop/src-tauri/target/release/bundle/appimage/*.AppImage skillget-desktop/src-tauri/target/release/bundle/appimage/*.sig skillget-desktop/src-tauri/target/portable/*.tar.gz"
     runs-on: ${{ matrix.os }}
     defaults:
@@ -63,8 +63,12 @@ jobs:
         run: |
           TAG="${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}"
           gh release view "$TAG" >/dev/null || gh release create "$TAG" --title "SkillGet by Don PELY $TAG" --generate-notes
+          shopt -s nullglob
           # shellcheck disable=SC2086
-          gh release upload "$TAG" ${{ matrix.glob }} --clobber
+          files=( ${{ matrix.glob }} )
+          if [ ${#files[@]} -eq 0 ]; then echo "no assets matched"; exit 1; fi
+          printf 'uploading: %s\n' "${files[@]}"
+          gh release upload "$TAG" "${files[@]}" --clobber
 
   updater-manifest:
     needs: build
