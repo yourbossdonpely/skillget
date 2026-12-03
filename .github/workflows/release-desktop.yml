@@ -22,13 +22,13 @@ jobs:
         include:
           - os: windows-latest
             bundles: nsis
-            glob: "skillget-desktop/src-tauri/target/release/bundle/nsis/*setup.exe skillget-desktop/src-tauri/target/portable/*.zip"
+            glob: "skillget-desktop/src-tauri/target/release/bundle/nsis/*setup.exe skillget-desktop/src-tauri/target/release/bundle/nsis/*.sig skillget-desktop/src-tauri/target/portable/*.zip"
           - os: macos-latest
             bundles: dmg
-            glob: "skillget-desktop/src-tauri/target/release/bundle/dmg/*.dmg skillget-desktop/src-tauri/target/portable/*.tar.gz"
+            glob: "skillget-desktop/src-tauri/target/release/bundle/dmg/*.dmg skillget-desktop/src-tauri/target/release/bundle/dmg/*.sig skillget-desktop/src-tauri/target/portable/*.tar.gz"
           - os: ubuntu-22.04
             bundles: appimage
-            glob: "skillget-desktop/src-tauri/target/release/bundle/appimage/*.AppImage skillget-desktop/src-tauri/target/portable/*.tar.gz"
+            glob: "skillget-desktop/src-tauri/target/release/bundle/appimage/*.AppImage skillget-desktop/src-tauri/target/release/bundle/appimage/*.sig skillget-desktop/src-tauri/target/portable/*.tar.gz"
     runs-on: ${{ matrix.os }}
     defaults:
       run:
@@ -52,6 +52,8 @@ jobs:
       - run: npm run build
       - run: node scripts/prepare-sidecar.mjs
       - run: npx tauri build --bundles ${{ matrix.bundles }}
+        env:
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
       - run: npm run app:portable
       - name: Upload to release
         shell: bash
@@ -60,6 +62,55 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           TAG="${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}"
-          gh release view "$TAG" >/dev/null || gh release create "$TAG" --title "skillget $TAG" --generate-notes
+          gh release view "$TAG" >/dev/null || gh release create "$TAG" --title "SkillGet by Don PELY $TAG" --generate-notes
           # shellcheck disable=SC2086
           gh release upload "$TAG" ${{ matrix.glob }} --clobber
+
+  updater-manifest:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Compose latest.json from signed bundles
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}"
+          VERSION="${TAG#v}"
+          rm -rf sigs && mkdir sigs
+          gh release download "$TAG" --pattern "*.sig" --dir sigs --clobber
+          python3 - "$TAG" "$VERSION" <<'EOF'
+          import json, glob, os, sys
+          from datetime import datetime, timezone
+          tag, version = sys.argv[1], sys.argv[2]
+          owner_repo = os.environ.get("GITHUB_REPOSITORY", "yourbossdonpely/skillget")
+          base = f"https://github.com/{owner_repo}/releases/download/{tag}"
+          match = {
+              "darwin-aarch64": ".dmg.sig",
+              "linux-x86_64": ".AppImage.sig",
+              "windows-x86_64": "-setup.exe.sig",
+          }
+          platforms = {}
+          for sig in glob.glob("sigs/*.sig"):
+              name = os.path.basename(sig)
+              for triple, suffix in match.items():
+                  if name.endswith(suffix):
+                      with open(sig, encoding="utf-8") as f:
+                          signature = f.read().strip()
+                      bundle = name[: -len(".sig")]
+                      platforms[triple] = {"signature": signature, "url": f"{base}/{bundle}"}
+          notes = f"SkillGet by Don PELY {version}. See the release notes on GitHub."
+          doc = {
+              "version": version,
+              "notes": notes,
+              "pub_date": datetime.now(timezone.utc).isoformat(),
+              "platforms": platforms,
+          }
+          missing = [t for t in match if t not in platforms]
+          if missing:
+              print(f"WARNING: no signature for {missing}")
+          with open("latest.json", "w", encoding="utf-8") as f:
+              json.dump(doc, f, indent=2)
+          print(f"platforms: {sorted(platforms)}")
+          EOF
+          gh release upload "$TAG" latest.json --clobber

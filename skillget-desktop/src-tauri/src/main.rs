@@ -91,8 +91,70 @@ fn project_root() -> PathBuf {
         .unwrap_or_else(|| PathBuf::from("."))
 }
 
+/// Background self-update check: if the release feed has a newer version,
+/// ask the user with native dialogs, download + install, then offer relaunch.
+async fn check_for_updates(app: tauri::AppHandle) {
+    use tauri_plugin_dialog::{DialogExt, MessageDialogButtons, MessageDialogKind};
+    use tauri_plugin_updater::UpdaterExt;
+    let updater = match app.updater() {
+        Ok(updater) => updater,
+        Err(err) => {
+            trace(&format!("updater unavailable: {err}"));
+            return;
+        }
+    };
+    let update = match updater.check().await {
+        Ok(Some(update)) => update,
+        Ok(None) => {
+            trace("updater: no update available");
+            return;
+        }
+        Err(err) => {
+            trace(&format!("updater check failed: {err}"));
+            return;
+        }
+    };
+    trace(&format!("updater: {} available, asking user", update.version));
+    let install = app
+        .dialog()
+        .message(format!(
+            "SkillGet by Don PELY {} is available. Download and install it now?",
+            update.version
+        ))
+        .kind(MessageDialogKind::Info)
+        .title("Update available")
+        .buttons(MessageDialogButtons::YesNo)
+        .blocking_show();
+    if !install {
+        return;
+    }
+    if let Err(err) = update
+        .download_and_install(|_, _| {}, || {})
+        .await
+    {
+        trace(&format!("updater install failed: {err}"));
+        app.dialog()
+            .message(format!("Update failed: {err}"))
+            .kind(MessageDialogKind::Error)
+            .title("Update failed")
+            .blocking_show();
+        return;
+    }
+    trace("updater: installed, asking relaunch");
+    let relaunch = app
+        .dialog()
+        .message("Update installed. Restart SkillGet by Don PELY now?")
+        .buttons(MessageDialogButtons::YesNo)
+        .blocking_show();
+    if relaunch {
+        app.restart();
+    }
+}
+
 fn main() {
     tauri::Builder::default()
+        .plugin(tauri_plugin_updater::Builder::new().build())
+        .plugin(tauri_plugin_dialog::init())
         .manage(Engine {
             child: Mutex::new(None),
         })
@@ -191,6 +253,12 @@ fn main() {
                 .min_inner_size(900.0, 620.0)
                 .build()?;
             trace("setup: window built");
+            let handle = app.handle().clone();
+            tauri::async_runtime::spawn(async move {
+                // Let the UI settle first; update dialogs must never block startup.
+                std::thread::sleep(Duration::from_secs(8));
+                check_for_updates(handle).await;
+            });
             Ok(())
         })
         .build(tauri::generate_context!())

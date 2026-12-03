@@ -38,5 +38,17 @@
         "languages": ["English"]
       }
     }
+  },
+  "plugins": {
+    "updater": {
+      "active": true,
+      "endpoints": [
+        "https://github.com/yourbossdonpely/skillget/releases/latest/download/latest.json"
+      ],
+      "pubkey": "RWDUm2nZmUmR62Nz046Y0rFOdksM3;b8uxFr7FADZ3gzh8BLgirVN0rXhVm",
+      "windows": {
+        "installMode": "passive"
+      }
+    }
   }
 }
